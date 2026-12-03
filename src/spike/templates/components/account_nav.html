@@ -1,9 +1,9 @@
 
 <nav class="tabbar" aria-label="Main navigation">
-    <a class="tab active" href="{{ url_for('index') }}"><span>⌂</span>Home</a>
-    <a class="tab" href="{{ url_for('markets') }}"><span>◫</span>Markets</a>
-    <a class="tab" href="{{ url_for('portfolio') }}"><span>▤</span>Portfolio</a>
-    <a class="tab" href="{{ url_for('profile') }}"><span>○</span>Profile</a>
+    <a class="tab{% if request.endpoint == 'index' %} active{% endif %}" href="{{ url_for('index') }}"><span>⌂</span>Home</a>
+    <a class="tab{% if request.endpoint == 'markets' %} active{% endif %}" href="{{ url_for('markets') }}"><span>◫</span>Markets</a>
+    <a class="tab{% if request.endpoint == 'portfolio' %} active{% endif %}" href="{{ url_for('portfolio') }}"><span>▤</span>Portfolio</a>
+    <a class="tab{% if request.endpoint == 'profile' %} active{% endif %}" href="{{ url_for('profile') }}"><span>○</span>Profile</a>
     <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">Log in</button>
     <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
 </nav>
