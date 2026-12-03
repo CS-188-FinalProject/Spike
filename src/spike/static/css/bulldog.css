@@ -1,0 +1,859 @@
+/* =========================================================
+   Drake Market — "Bulldog Spirit" theme
+   Loaded AFTER styles.css and Bootstrap on every page, so it
+   restyles the existing classes without changing any HTML ids
+   that app.js and auth.js depend on.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* ---------- Theme colors (re-uses the names styles.css already has) ---------- */
+:root {
+    --drake-blue: #0047BB;
+    --drake-navy: #00296B;
+    --ink: #0B1220;
+    --muted: #475569;
+    --line: #CBD5E1;
+    --surface: #FFFFFF;
+    --canvas: #FFFFFF;
+    --green: #146C34;
+    --red: #B42318;
+    --radius: 0;
+
+    --display: "Anton", Impact, sans-serif;
+    --body: "Inter", system-ui, sans-serif;
+    --thick: 3px solid var(--ink);
+
+    font-family: var(--body);
+    background: var(--canvas);
+}
+
+body {
+    font-family: var(--body);
+    color: var(--ink);
+    background: var(--canvas);
+}
+
+a {
+    color: var(--drake-blue);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+    height: 72px;
+    background: var(--drake-navy);
+    border-bottom: 0;
+    color: #FFFFFF;
+    backdrop-filter: none;
+}
+
+.brand {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: var(--display);
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand b {
+    font-weight: 400;
+    color: #FFFFFF;
+}
+
+/* Shield-shaped "D" */
+.brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 0;
+    background: #FFFFFF;
+    color: var(--drake-navy);
+    font-family: var(--display);
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+}
+
+.demo-tag {
+    background: #FFFFFF;
+    color: var(--drake-navy);
+    border-radius: 0;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.avatar {
+    background: #FFFFFF;
+    color: var(--drake-navy);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* ---------- Page width ---------- */
+.page-shell {
+    width: min(100% - 36px, 1000px);
+    margin: 32px auto 120px;
+}
+
+/* ---------- Hero / page titles ---------- */
+.welcome {
+    position: relative;
+    margin: 0 0 28px;
+    padding: 36px 32px;
+    color: #FFFFFF;
+    background-color: var(--drake-blue);
+    background-image: repeating-linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.06) 0 24px,
+        rgba(255, 255, 255, 0) 24px 48px
+    );
+    border: var(--thick);
+    box-shadow: 10px 10px 0 var(--drake-navy);
+}
+
+.welcome.compact {
+    padding: 28px 28px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 5px 10px;
+    background: #FFFFFF;
+    color: var(--drake-navy);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+/* Eyebrows outside the hero (section headings) stay simple */
+.section-heading .eyebrow,
+.dialog-head .eyebrow {
+    padding: 0;
+    margin: 0 0 4px;
+    background: none;
+    color: var(--drake-blue);
+}
+
+.welcome h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(44px, 8vw, 84px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+
+.welcome .muted,
+.welcome p:last-child {
+    color: #E3EBFA;
+    font-size: 17px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* ---------- Balance card (home) ---------- */
+.balance-card {
+    background: #FFFFFF;
+    color: var(--ink);
+    border: var(--thick);
+    border-radius: 0;
+    box-shadow: 10px 10px 0 var(--drake-blue);
+    padding: 24px 28px;
+    margin-bottom: 40px;
+}
+
+.balance-card .eyebrow.light {
+    background: none;
+    padding: 0;
+    color: var(--drake-blue);
+}
+
+.balance {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(56px, 10vw, 96px);
+    line-height: 0.9;
+    color: var(--drake-blue);
+    margin: 4px 0 8px;
+}
+
+.balance span {
+    font-family: var(--body);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+}
+
+.balance-note {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+    border-radius: 0;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.button-light {
+    background: var(--ink);
+    color: #FFFFFF;
+    border: 0;
+}
+
+.button-primary {
+    background: var(--drake-blue);
+    color: #FFFFFF;
+    border: 0;
+    box-shadow: 5px 5px 0 var(--ink);
+}
+
+.button-yes {
+    background: var(--drake-blue);
+    color: #FFFFFF;
+    border: var(--thick);
+}
+
+.button-no {
+    background: #FFFFFF;
+    color: var(--ink);
+    border: var(--thick);
+}
+
+/* ---------- Section headings ---------- */
+.section-heading {
+    border-bottom: 4px solid var(--ink);
+    padding-bottom: 10px;
+    margin: 36px 0 20px;
+    align-items: flex-end;
+}
+
+.section-heading h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.text-link,
+.back-link {
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* ---------- Market cards ---------- */
+.market-list {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+}
+
+.market-card {
+    position: relative;
+    border: var(--thick);
+    border-radius: 0;
+    padding: 0 0 18px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.market-card:hover {
+    border-color: var(--ink);
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--drake-blue);
+    color: var(--ink);
+}
+
+.market-top {
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.market-top .market-meta {
+    color: #C9D2E0;
+}
+
+.category {
+    background: none;
+    color: #FFFFFF;
+    padding: 0;
+    border-radius: 0;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.market-card h3 {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 18px 16px 16px;
+}
+
+.market-bottom {
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.market-meta {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.probability {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    white-space: nowrap;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 0.9;
+    color: var(--drake-blue);
+}
+
+.probability .small {
+    font-family: var(--body);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+}
+
+/* ---------- "What's happening" ---------- */
+.activity-card {
+    background: var(--ink);
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 0;
+    padding: 22px 24px;
+}
+
+.activity-card .muted {
+    color: #C9D2E0;
+}
+
+.activity-icon {
+    background: var(--drake-blue);
+    color: #FFFFFF;
+    border-radius: 0;
+}
+
+/* ---------- Markets page: search + filters ---------- */
+.searchbox {
+    height: 56px;
+    border: var(--thick);
+    border-radius: 0;
+    color: var(--ink);
+    margin-bottom: 16px;
+}
+
+.searchbox input {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.chip {
+    min-height: 44px;
+    border: var(--thick);
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.chip.selected {
+    background: var(--ink);
+    color: #FFFFFF;
+    border-color: var(--ink);
+}
+
+.empty-state {
+    border: 3px dashed var(--ink);
+    border-radius: 0;
+    background: #FFFFFF;
+    font-weight: 700;
+}
+
+/* ---------- Market detail (market.html) ---------- */
+.detail-card {
+    border: var(--thick);
+    border-radius: 0;
+    box-shadow: 10px 10px 0 var(--drake-blue);
+    padding: 0 0 24px;
+    overflow: hidden;
+}
+
+.detail-card .category {
+    display: block;
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 10px 22px;
+}
+
+.detail-card h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1;
+    text-transform: uppercase;
+    margin: 22px 22px 12px;
+}
+
+.detail-card > .muted,
+.detail-card > .detail-info,
+.detail-card > .small {
+    margin-left: 22px;
+    margin-right: 22px;
+}
+
+.detail-prob {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(72px, 12vw, 120px);
+    line-height: 0.9;
+    color: var(--drake-blue);
+    margin: 16px 22px 4px;
+}
+
+.detail-actions {
+    margin: 20px 22px;
+    gap: 0;
+    border: var(--thick);
+}
+
+.detail-actions .button {
+    flex: 1 1 0;
+    border: 0;
+    min-height: 56px;
+}
+
+.detail-actions .button-no {
+    border-left: var(--thick);
+}
+
+.comment-box {
+    margin-top: 40px;
+    border: var(--thick);
+    border-radius: 0;
+    background: #FFFFFF;
+}
+
+.comment-box h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.comment-form input,
+.trade-dialog input {
+    border: var(--thick);
+    border-radius: 0;
+    font-weight: 600;
+}
+
+.comment {
+    border-radius: 0;
+    border-left: 6px solid var(--drake-blue);
+}
+
+/* Practice trade pop-up */
+.trade-dialog {
+    border: var(--thick);
+    border-radius: 0;
+    box-shadow: 10px 10px 0 var(--drake-blue);
+}
+
+.trade-dialog::backdrop {
+    background: rgba(0, 41, 107, 0.7);
+}
+
+.dialog-head h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.field-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+/* ---------- Portfolio stats ---------- */
+.stat-card {
+    background: var(--ink);
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 0;
+}
+
+.stat-card .muted {
+    color: #9FB4DA;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.stat-card strong {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 0.95;
+    color: #6EA0FF;
+}
+
+/* Notices ("Demo only", "Prototype account") */
+.notice {
+    background: var(--ink);
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 0;
+}
+
+.notice p {
+    color: #C9D2E0;
+}
+
+/* ---------- Profile ---------- */
+.profile-card {
+    border: var(--thick);
+    border-radius: 0;
+    box-shadow: 10px 10px 0 var(--drake-blue);
+}
+
+.profile-avatar {
+    border-radius: 0;
+    background: var(--drake-blue);
+    color: #FFFFFF;
+    font-family: var(--display);
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+}
+
+.profile-card h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 40px;
+    text-transform: uppercase;
+}
+
+.badge {
+    border-radius: 0;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.settings-list {
+    border: var(--thick);
+    border-radius: 0;
+}
+
+.settings-list a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 3px solid var(--ink);
+}
+
+.settings-list a b {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 20px;
+    text-transform: uppercase;
+}
+
+.chevron {
+    color: var(--drake-blue);
+    font-weight: 800;
+}
+
+.account-settings {
+    width: min(100% - 36px, 1000px);
+    margin: 0 auto 120px;
+    border: var(--thick);
+    border-radius: 0;
+}
+
+.account-settings h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.logout-button,
+.delete-button {
+    min-height: 48px;
+    border-radius: 0;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.logout-button {
+    background: var(--ink);
+    color: #FFFFFF;
+    border: var(--thick);
+}
+
+.delete-button {
+    background: #FFFFFF;
+    color: var(--red);
+    border: 3px solid var(--red);
+}
+
+/* ---------- Bottom tab bar ---------- */
+.tabbar {
+    background: var(--drake-navy);
+    border-top: 0;
+    backdrop-filter: none;
+    align-items: center;
+}
+
+.tab {
+    color: #C9D8F5;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.tab:hover {
+    color: #FFFFFF;
+}
+
+.tab.active {
+    color: #FFFFFF;
+    box-shadow: inset 0 -3px 0 #FFFFFF;
+}
+
+.tabbar .btn {
+    border-radius: 0;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.tabbar .btn-outline-primary {
+    border: 2px solid #FFFFFF;
+    color: #FFFFFF;
+}
+
+.tabbar .btn-outline-primary:hover {
+    background: #FFFFFF;
+    color: var(--drake-navy);
+}
+
+.tabbar .btn-primary {
+    background: #FFFFFF;
+    color: var(--drake-navy);
+    border: 2px solid #FFFFFF;
+}
+
+/* ---------- Login / Register modals ---------- */
+#loginModal .modal-content,
+#registerModal .modal-content {
+    border: var(--thick);
+    border-radius: 0;
+    box-shadow: 10px 10px 0 var(--drake-blue);
+    overflow: hidden;
+}
+
+#loginModal .modal-header,
+#registerModal .modal-header {
+    padding: 22px 24px;
+    border-bottom: var(--thick);
+    border-radius: 0;
+    color: #FFFFFF;
+    background-color: var(--drake-blue);
+    background-image: repeating-linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.07) 0 20px,
+        rgba(255, 255, 255, 0) 20px 40px
+    );
+}
+
+#loginModal .modal-title,
+#registerModal .modal-title {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+#loginModal .btn-close,
+#registerModal .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+    opacity: 1;
+}
+
+#loginModal .modal-body,
+#registerModal .modal-body {
+    padding: 24px;
+}
+
+#loginModal .form-label,
+#registerModal .form-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+#loginModal .form-control,
+#registerModal .form-control {
+    min-height: 52px;
+    border: var(--thick);
+    border-radius: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#loginModal .form-control:focus,
+#registerModal .form-control:focus {
+    border-color: var(--drake-blue);
+    box-shadow: 0 0 0 3px rgba(0, 71, 187, 0.3);
+}
+
+#loginModal .form-control.is-invalid,
+#registerModal .form-control.is-invalid {
+    border-color: var(--red);
+    background-image: none;
+}
+
+#loginModal .invalid-feedback,
+#registerModal .invalid-feedback {
+    font-weight: 800;
+    color: var(--red);
+}
+
+#loginModal .btn,
+#registerModal .btn {
+    min-height: 52px;
+    padding: 0 22px;
+    border-radius: 0;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+#loginModal .btn-primary,
+#registerModal .btn-primary {
+    background: var(--drake-blue);
+    border: 0;
+    box-shadow: 5px 5px 0 var(--ink);
+    margin-right: 10px;
+}
+
+#loginModal .btn-secondary,
+#registerModal .btn-secondary {
+    background: #FFFFFF;
+    color: var(--ink);
+    border: var(--thick);
+}
+
+.modal-backdrop.show {
+    background-color: var(--drake-navy);
+    opacity: 0.7;
+}
+
+/* ---------- Focus + motion ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--drake-blue);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .market-card {
+        transition: none;
+    }
+
+    .market-card:hover {
+        transform: none;
+    }
+}
+
+/* ---------- Desktop: move the nav bar to the top, under the header ---------- */
+@media (min-width: 760px) {
+    .tabbar {
+        top: 72px;
+        bottom: auto;
+        height: 56px;
+        padding: 0 max(22px, calc((100% - 1000px) / 2));
+        justify-content: flex-start;
+        gap: 4px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        z-index: 6;
+    }
+
+    .tab {
+        flex-direction: row;
+        gap: 8px;
+        min-width: auto;
+        height: 100%;
+        padding: 0 14px;
+        font-size: 13px;
+    }
+
+    .tab span {
+        font-size: 16px;
+    }
+
+    /* Push the Log in / Register buttons to the right side */
+    .tabbar .btn-outline-primary {
+        margin-left: auto;
+    }
+
+    .tabbar .btn {
+        align-self: center;
+        margin-right: 8px;
+    }
+
+    /* Make room for the nav bar so it doesn't cover the page */
+    .page-shell {
+        margin-top: 96px;
+        margin-bottom: 64px;
+    }
+
+    .account-settings {
+        margin-bottom: 64px;
+    }
+}

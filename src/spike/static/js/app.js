@@ -446,7 +446,7 @@ if (positionsContainer) {
             <div class="empty-state">
                 You do not have any positions yet.
                 <br><br>
-                <a class="text-link" href="markets.html">
+                <a class="text-link" href="/markets">
                     Explore markets →
                 </a>
             </div>
@@ -463,7 +463,7 @@ if (logoutButton) {
 
         if (confirmLogout) {
             localStorage.removeItem("drakeMarketUser");
-            window.location.href = "index.html";
+            window.location.href = "/";
         }
     });
 }
@@ -480,7 +480,7 @@ if (deleteAccountButton) {
         if (confirmDelete) {
             localStorage.clear();
             alert("Your demo account data has been deleted.");
-            window.location.href = "index.html";
+            window.location.href = "/";
         }
     });
 }
