@@ -3,10 +3,14 @@ from flask import Flask, render_template
 from dotenv import find_dotenv, load_dotenv
 from spike import auth, db
 from spike._constants import ENV_FILE
+from spike.markets import setup_markets
                                 
 # Page Renders
 def index():
     return render_template("index.html")
+
+def market():
+    return render_template("market.html")
 
 def markets():
     return render_template("markets.html")
@@ -22,6 +26,7 @@ def create_app():
     app = Flask(__name__, instance_relative_config=True)
     db.setup_for_app(app)
     auth.setup_auth(app)
+    setup_markets(app)
     setup_routes(app)
     app.secret_key = os.environ.get("SECRET_KEY", "dev-fallback-key")
     return app
@@ -29,6 +34,7 @@ def create_app():
 def setup_routes(app):
     app.route("/")(index)
     app.route("/markets")(markets)
+    app.route("/market")(market)
     app.route("/portfolio")(portfolio)
     app.route("/profile")(profile)
 

@@ -3,6 +3,8 @@ import mssql_python
 from flask import Flask, g
 from ._constants import CONNECTION_STRING_VARIABLE
 
+MARKET_COLS = "market_id, category, title, detail, closes, prob, volume"
+
 def get_connection_string() -> str:
     connection_string = os.environ.get(CONNECTION_STRING_VARIABLE)
     if not connection_string:
@@ -72,16 +74,79 @@ class Database:
 
     def list_markets(self):
         with self.connection.cursor() as cursor:
-            cursor.execute(f"SELECT {self.MARKET_COLS} FROM Markets")
+            cursor.execute(f"SELECT {MARKET_COLS} FROM Markets")
             return cursor.fetchall()
 
     def get_market(self, market_id: str):
         with self.connection.cursor() as cursor:
             cursor.execute(
-                f"SELECT {self.MARKET_COLS} FROM Marekts WHERE market_id = ?",
-                (market_id),
+                f"SELECT {MARKET_COLS} FROM Markets WHERE market_id = ?",
+                (market_id,),
             )
             return cursor.fetchone()
+
+        def buy(self, userid: int, market_id: str, side: str, amount: int) -> tuple[bool, str]:
+        """Buy `amount` credits of YES or NO at the market's fixed price.
+
+        Runs as one transaction. The balance check is part of the UPDATE itself
+        (`AND balance >= ?`), so two simultaneous requests can't spend the same
+        credits. Returns (success, message).
+        """
+        market = self.get_market(market_id)
+        if market is None:
+            return False, "Market not found"
+
+        yes_price = market.prob / 100
+        price = yes_price if side == "YES" else 1 - yes_price
+        shares = amount / price
+
+        cursor = self.connection.cursor()
+        try:
+            cursor.execute(
+                "UPDATE Users SET balance = balance - ? WHERE userid = ? AND balance >= ?",
+                (amount, userid, amount),
+            )
+            if cursor.rowcount == 0:
+                self.connection.rollback()
+                return False, "Not enough credits"
+
+            cursor.execute(
+                "UPDATE Markets SET volume = volume + ? WHERE market_id = ?",
+                (amount, market_id),
+            )
+
+            cursor.execute(
+                "UPDATE Positions SET amount = amount + ?, shares = shares + ? "
+                "WHERE userid = ? AND market_id = ? AND side = ?",
+                (amount, shares, userid, market_id, side),
+            )
+            if cursor.rowcount == 0:
+                cursor.execute(
+                    "INSERT INTO Positions (userid, market_id, side, amount, shares) "
+                    "VALUES (?, ?, ?, ?, ?)",
+                    (userid, market_id, side, amount, shares),
+                )
+
+            self.connection.commit()
+            return True, "Trade placed"
+        except Exception:
+            self.connection.rollback()
+            raise
+        finally:
+            cursor.close()
+
+    def get_portfolio(self, userid: int):
+        """Return (balance, positions) for one user."""
+        with self.connection.cursor() as cursor:
+            cursor.execute("SELECT balance FROM Users WHERE userid = ?", (userid,))
+            balance = cursor.fetchone().balance
+            cursor.execute(
+                """SELECT p.market_id, m.title, p.side, p.amount, p.shares
+                   FROM Positions p JOIN Markets m ON m.market_id = p.market_id
+                   WHERE p.userid = ?""",
+                (userid,),
+            )
+            return balance, cursor.fetchall()
 
 def get_db() -> Database:
     if "db" not in g:
