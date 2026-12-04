@@ -70,6 +70,19 @@ class Database:
             )
             return cursor.fetchone()
 
+    def list_markets(self):
+        with self.connection.cursor() as cursor:
+            cursor.execute(f"SELECT {self.MARKET_COLS} FROM Markets")
+            return cursor.fetchall()
+
+    def get_market(self, market_id: str):
+        with self.connection.cursor() as cursor:
+            cursor.execute(
+                f"SELECT {self.MARKET_COLS} FROM Marekts WHERE market_id = ?",
+                (market_id),
+            )
+            return cursor.fetchone()
+
 def get_db() -> Database:
     if "db" not in g:
         g.db = Database(mssql_python.connect(get_connection_string()))
