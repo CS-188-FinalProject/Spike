@@ -3,7 +3,8 @@ import mssql_python
 from flask import Flask, g
 from ._constants import CONNECTION_STRING_VARIABLE
 
-MARKET_COLS = "market_id, category, title, detail, closes, prob, volume"
+MARKET_COLS = ("market_id, category, title, detail, closes, prob, volume, "
+               "odds_sport, odds_team, odds_updated_at")
 
 def get_connection_string() -> str:
     connection_string = os.environ.get(CONNECTION_STRING_VARIABLE)
@@ -141,6 +142,16 @@ class Database:
                 (userid,),
             )
             return balance, cursor.fetchall()
+
+    def save_odds_prob(self, market_id: str, prob: int) -> None:
+        """Store a fresh probability and the time it was fetched."""
+        with self.connection.cursor() as cursor:
+            cursor.execute(
+                "UPDATE Markets SET prob = ?, odds_updated_at = SYSUTCDATETIME() "
+                "WHERE market_id = ?",
+                (prob, market_id),
+            )
+        self.connection.commit()
 
 def get_db() -> Database:
     if "db" not in g:

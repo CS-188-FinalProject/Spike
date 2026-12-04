@@ -123,8 +123,10 @@ async function initMarketDetail() {
             <h1>${escapeHTML(market.title)}</h1>
             <p class="muted">${escapeHTML(market.detail)}</p>
             <div class="detail-prob">${market.prob}%</div>
-            <div class="muted small">Community YES estimate</div>
-            <div class="detail-actions">
+            <div class="muted small">${market.source === "odds"
+                ? "Live win probability · sportsbook odds via The Odds API"
+                : "Community YES estimate · Sample data"}</div>            
+                <div class="detail-actions">
                 <button class="button button-yes" data-trade="YES">Buy YES</button>
                 <button class="button button-no" data-trade="NO">Buy NO</button>
             </div>

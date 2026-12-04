@@ -3,6 +3,17 @@ from flask_restful import Api, Resource
 
 from .auth import get_json_body
 from .db import get_db
+from .odds import refresh_market_odds
+
+
+def get_fresh_market(db, market_id):
+    """Fetch a market, refreshing its odds first if it's odds-driven."""
+    market = db.get_market(market_id)
+    if market is not None and market.odds_team:
+        refresh_market_odds(db, market)
+        market = db.get_market(market_id)
+    return market
+
 
 def market_json(m) -> dict:
     return {
@@ -13,15 +24,21 @@ def market_json(m) -> dict:
         "closes": m.closes,
         "prob": m.prob,
         "volume": m.volume,
+        "source": "odds" if m.odds_team else "demo",
     }
+
+
 
 class MarketList(Resource):
     def get(self):
-        return [market_json(m) for m in get_db().list_markets()], 200
+        db = get_db()
+        markets = [get_fresh_market(db, m.market_id) for m in db.list_markets()]
+        return [market_json(m) for m in markets], 200
+
 
 class MarketDetail(Resource):
     def get(self, market_id):
-        market = get_db().get_market(market_id)
+        market = get_fresh_market(get_db(), market_id)
         if market is None:
             return {"message": "Market not found"}, 404
         return market_json(market), 200
@@ -39,6 +56,7 @@ class Buy(Resource):
         if not isinstance(amount, int) or isinstance(amount, bool) or amount < 1:
             return {"message": "Amount must be a whole number of at least 1"}, 400
 
+        get_fresh_market(get_db(), market_id)
         ok, message = get_db().buy(userid, market_id, side, amount)
         return {"message": message}, (200 if ok else 400)
 
