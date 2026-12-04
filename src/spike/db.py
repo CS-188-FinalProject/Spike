@@ -85,13 +85,7 @@ class Database:
             )
             return cursor.fetchone()
 
-        def buy(self, userid: int, market_id: str, side: str, amount: int) -> tuple[bool, str]:
-        """Buy `amount` credits of YES or NO at the market's fixed price.
-
-        Runs as one transaction. The balance check is part of the UPDATE itself
-        (`AND balance >= ?`), so two simultaneous requests can't spend the same
-        credits. Returns (success, message).
-        """
+    def buy(self, userid: int, market_id: str, side: str, amount: int) -> tuple[bool, str]:
         market = self.get_market(market_id)
         if market is None:
             return False, "Market not found"
