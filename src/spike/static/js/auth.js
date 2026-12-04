@@ -122,10 +122,13 @@ async function submitLoginForm(event) {
 		return;
 	}
 
-	window.location.href = "/";
+	if (!reply.response.ok) {
+		alert("Login failed: " + reply.result.message);
+		return;
+	}
 
-	alert(reply.result.message);
 	hideModal("loginModal");
+	window.location.href = "/profile"; 
 }
 
 async function logout() {
@@ -157,12 +160,52 @@ function resetModalForms(event) {
 		}
 	}
 }
+async function loadCurrentUser() {
+	const isProfilePage = window.location.pathname.includes("profile");
+
+	try {
+		const response = await fetch("/me");
+
+		// If not logged in and trying to view /profile, kick back to home
+		if (!response.ok) {
+			if (isProfilePage) {
+				alert('You Must be logged in to view your profile.')
+				window.location.href = "/";
+			}
+			return;
+		}
+
+		const user = await response.json();
+
+		// 1. Update top-right avatar initials on any page
+		const firstChar = user.username ? user.username[0].toUpperCase() : "?";
+		document.querySelectorAll(".avatar").forEach(el => {
+			el.textContent = firstChar;
+		});
+
+		// 2. Update "Good morning" greeting on index.html
+		const welcomeEl = document.getElementById("welcomeHeading");
+		if (welcomeEl) {
+			welcomeEl.textContent = `Good morning, ${user.displayName}`;
+		}
+
+		// 3. Update profile page fields on profile.html
+		const nameEl = document.getElementById("profileDisplayName");
+		const usernameEl = document.getElementById("profileUsername");
+		if (nameEl) nameEl.textContent = user.displayName;
+		if (usernameEl) usernameEl.textContent = `@${user.username}`;
+	} catch {
+		if (isProfilePage) {
+			alert("Could not load profile.");
+		}
+	}
+}
 
 function attachEventListeners() {
 	document.getElementById("registerForm")?.addEventListener("submit", submitRegisterForm);
 	document.getElementById("loginForm")?.addEventListener("submit", submitLoginForm);
-	document.getElementById("logoutButton").addEventListener("click", logout);
-	document.getElementById("logoutAllButton").addEventListener("click", logoutall);
+	document.getElementById("logoutButton")?.addEventListener("click", logout);
+	document.getElementById("logoutAllButton")?.addEventListener("click", logoutall);
 
 	for (const input of document.querySelectorAll("input")) {
 		input.addEventListener("input", clearValidation);
@@ -181,4 +224,7 @@ function onReady(callback) {
 	}
 }
 
-onReady(attachEventListeners);
+onReady(() => {
+	attachEventListeners();
+	loadCurrentUser();
+})

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +6,7 @@
     <title>Profile · Drake Market</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel = "stylesheet"
+        rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
         crossorigin="anonymous"
     />
@@ -34,8 +33,9 @@
     </section>
 
     <section class="profile-card">
-        <div class="profile-avatar">TU</div>
-        <h2>Test User</h2>
+        <div class="profile-avatar avatar fw-bold">?</div>
+        <h2 id="profileDisplayName" class="fw-bold">Loading...</h2>
+        <p id="profileUsername" class="muted fw-bold"></p>
         <p class="muted">Drake University · Student</p>
         <span class="badge">Bulldog member</span>
     </section>
@@ -46,7 +46,7 @@
             <span>▤</span>
             <span>
                 <b>My portfolio</b>
-                <small class="muted">View your demo positions</small>
+                <small class="muted">View your positions</small>
             </span>
             <span class="chevron">›</span>
         </a>

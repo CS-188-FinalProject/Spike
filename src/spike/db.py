@@ -51,7 +51,6 @@ class Database:
             return cursor.fetchone()
         return None
 
-    #TODO
     def update_last_login(self, username: str):
         if self.username_exists(username):
             with self.connection.cursor() as cursor:
@@ -60,6 +59,16 @@ class Database:
                 return True
         else:
             return False
+
+    #chat
+    def get_user_profile(self, userid: int):
+        with self.connection.cursor() as cursor:
+            cursor.execute(
+               """SELECT userid, username, display_name, last_login_time 
+                   FROM Users WHERE userid = ?""",
+                (userid,),
+            )
+            return cursor.fetchone()
 
 def get_db() -> Database:
     if "db" not in g:

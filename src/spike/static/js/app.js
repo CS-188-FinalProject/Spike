@@ -484,3 +484,37 @@ if (deleteAccountButton) {
         }
     });
 }
+
+async function loadProfile() {
+    if (!window.location.pathname.includes("profile")) {
+        return;
+    }
+
+try {
+		const response = await fetch("/me");
+		if (!response.ok) {
+			window.location.href = "/";
+			return;
+		}
+
+		const user = await response.json();
+
+		const nameEl = document.getElementById("profileDisplayName");
+		const usernameEl = document.getElementById("profileUsername");
+		const lastLoginEl = document.getElementById("profileLastLogin");
+
+		if (nameEl) nameEl.textContent = user.displayName;
+		if (usernameEl) usernameEl.textContent = `@${user.username}`;
+		if (lastLoginEl && user.lastLogin) {
+			lastLoginEl.textContent = `Last login: ${new Date(user.lastLogin).toLocaleString()}`;
+		}
+	} catch {
+		alert("Could not load profile.");
+	}
+
+}
+
+onReady(()=> {
+    attachEventListeners();
+    loadProfile();
+})

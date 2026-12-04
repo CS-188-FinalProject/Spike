@@ -1,4 +1,4 @@
-from flask import Flask, make_response, request
+from flask import Flask, make_response, request, session
 from flask_bcrypt import generate_password_hash, check_password_hash
 from flask_restful import Api, Resource
 
@@ -76,17 +76,46 @@ class Login(Resource):
         username = data["username"]
         password = data["password"]
 
-        user = get_db().get_login_info(username)
+        db = get_db()
+        user = db.get_login_info(username)
 
         if not user or not check_password_hash(user.password, password):
             return {"message": BAD_LOGIN_MESSAGE}, 401
+
+        db.update_last_login(username)
+        session["userid"] = user.userid
 
         message = f"Welcome back {user.display_name}."
 
         response = make_response({"message": message, "displayName": user.display_name}, 200)
         return response
 
+class CurrentUser(Resource):
+    def get(self):
+        userid = session.get("userid")
+        if not userid:
+            return {"message": "Not logged in"}, 401
+
+        user = get_db().get_user_profile(userid)
+        if not user:
+            session.clear()
+            return {"message": "User not found"}, 404
+
+        return {
+            "userid": user.userid,
+            "username": user.username,
+            "displayName": user.display_name,
+            "lastLogin": str(user.last_login_time) if user.last_login_time else None,
+        }, 200
+
+class Logout(Resource):
+    def post(self):
+        session.clear()
+        return {"message": "Logged out"}, 200
+
 def setup_auth(app: Flask) -> None:
     api = Api(app)
     api.add_resource(Register, "/register")
     api.add_resource(Login, "/login")
+    api.add_resource(CurrentUser, "/me")
+    api.add_resource(Logout, "/logout")
