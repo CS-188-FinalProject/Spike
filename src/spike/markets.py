@@ -1,5 +1,6 @@
 """
-
+Claude made a large portion of this code. We read over and looked to understand what the tool created. Using claude here was useful here, I was able to properly categorize
+the data and see how to create meaningful endpoints. By using claude, we were able to work through complex data and set up great endpoints.
 """
 
 from flask import Flask, session
@@ -63,7 +64,6 @@ class Buy(Resource):
         get_fresh_market(get_db(), market_id)
         ok, message = get_db().buy(userid, market_id, side, amount)
         return {"message": message}, (200 if ok else 400)
-
 
 class Portfolio(Resource):
     def get(self):

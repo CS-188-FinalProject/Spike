@@ -1,5 +1,6 @@
 """
-
+The database methods pertaining to odds and portfolio were created by claude in this file. The rest was either copied over from the azure web app or extended upon by 
+a human. By using AI, we were able to troubleshoot smart database methods and configure a good database fore the application. 
 """
 
 import os

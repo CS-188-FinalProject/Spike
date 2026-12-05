@@ -1,5 +1,6 @@
 """
-
+This file was minimally used by AI with human written code. AI helped to suggest the currentuser resrouce which was then enacted upon. It taught us about how to
+manage sessions for a user profile.
 """
 
 from flask import Flask, make_response, request, session

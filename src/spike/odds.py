@@ -1,5 +1,7 @@
 """
-
+Claude made a large portion of this code. We read over and looked to understand what the tool created. Using claude here was useful because
+the process of configuring an external API was a new process to us and we could learn from the optimal way to do it via claude. By using it,
+we were able to better figure out how to connect extgernal serviecs in the future and to work around free token limits.
 """
 
 import os
@@ -10,7 +12,6 @@ import requests
 ODDS_URL = "https://api.the-odds-api.com/v4/sports/{sport}/odds"
 # The free plan allows about 500 requests a month, so cache for hours, not minutes.
 STALE_AFTER = timedelta(hours=2)
-
 
 def fetch_events(sport: str) -> list[dict]:
     """Ask The Odds API for upcoming games in one sport (head-to-head odds)."""

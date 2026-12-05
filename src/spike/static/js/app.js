@@ -1,5 +1,6 @@
 /* 
-
+    Claude was used to generate the helper methods and many of the details of the init functions. This was primarily because we were unfamiliar with javascript,
+    so we were able to learn the language this way and be effient in completing our work. The organization was human made here.
 */
 
 // Helper Methods
