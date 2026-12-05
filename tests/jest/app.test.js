@@ -1,5 +1,3 @@
-// Claude Created these Test Files.
-
 /** @jest-environment jsdom */
 
 const { loadScript, mockFetch, flush, setLocation } = require("./helpers");
