@@ -190,7 +190,7 @@ a {
 
 .balance span {
     font-family: var(--body);
-    font-size: 14px;
+    font-size: 48px;
     font-weight: 800;
     letter-spacing: 0.12em;
     color: var(--ink);
@@ -856,4 +856,23 @@ input:focus-visible {
     .account-settings {
         margin-bottom: 64px;
     }
+}
+
+.balance-card .balance {
+    font-size: clamp(3rem, 12vw, 4.5rem);   /* big on phones, bigger on desktop */
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 0.25rem 0;
+}
+
+.balance-card .balance span:last-child {    /* the "PTS" label */
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+}
+
+.balance-card .balance-note {
+    font-size: 0.95rem;
 }
