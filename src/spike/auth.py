@@ -1,3 +1,7 @@
+"""
+
+"""
+
 from flask import Flask, make_response, request, session
 from flask_bcrypt import generate_password_hash, check_password_hash
 from flask_restful import Api, Resource
@@ -11,27 +15,52 @@ from ._constants import (
 )
 from .db import get_db
 
+
+#---------------------------------------------#
+# Helper Methods
+#---------------------------------------------#
+
 def get_json_body() -> dict:
+    """
+    Recieve json data and exclusively parse the body.
+    """
     data = request.get_json(silent=True)
     return data if isinstance(data, dict) else {}
 
 def find_missing_field(data: dict, fields: tuple[str, ...]) -> str | None:
+    """
+    Finds the first required field that is missing.
+    """
     for field in fields:
         if not isinstance(data.get(field), str):
             return field
     return None
 
 def validate_username(username: str) -> tuple[bool, str]:
+    """
+    Validate a usersname on registration.
+    """
     if not USERNAME_PATTERN.fullmatch(username):
         return False, f"Username must be alphanumeric and at most {MAX_USERNAME_LENGTH} characters long"
     return True, ""
 
 def validate_password(password: str) -> tuple[bool, str]:
+    """
+    Validate a password by character length on registration.
+    """
     if not PASSWORD_PATTERN.fullmatch(password):
         return False, f"Password must be at least {MIN_PASSWORD_LENGTH} characters with no spaces"
     return True, ""
 
+#---------------------------------------------#
+# Authentication / User Resources
+#---------------------------------------------#
+
 class Register(Resource):
+    """
+    Taken from the azure web app excercise, this allows a user to register a profile for the application.
+    """
+
     def post(self):
         data = get_json_body()
 
@@ -66,6 +95,9 @@ class Register(Resource):
         return {"message": "User created successfully", "displayName": display_name}, 201
 
 class Login(Resource):
+    """
+    Taken from the azure web app excercise, this allows a user to login a profile for the application.
+    """
     def post(self):
         data = get_json_body()
 
@@ -91,6 +123,9 @@ class Login(Resource):
         return response
 
 class CurrentUser(Resource):
+    """
+    This class hold the JSON information for any given user. This is userid, username, displayname, and lastLogin time from the database.
+    """
     def get(self):
         userid = session.get("userid")
         if not userid:
@@ -109,6 +144,9 @@ class CurrentUser(Resource):
         }, 200
 
 class Logout(Resource):
+    """
+    This logs a use out of their session.
+    """
     def post(self):
         session.clear()
         return {"message": "Logged out"}, 200

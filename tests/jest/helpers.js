@@ -1,3 +1,5 @@
+// Claude Created these Test Files.
+
 /** @jest-environment jsdom */
 
 const fs = require("fs");

@@ -1,15 +1,23 @@
+/* 
+
+*/
+
+// Helper Methods
+
 function formatNumber(number) {
+    // Make a clean US-Formatted string
     return Number(number).toLocaleString("en-US");
 }
 
 function escapeHTML(value) {
+    // sanitizes text to display special characters
     return String(value).replace(/[&<>"']/g, character => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     })[character]);
 }
 
-// GET helper: returns parsed JSON, or null on any failure (including 401).
 async function getJson(url) {
+    // Fetch Json from a url safely.
     try {
         const response = await fetch(url);
         return response.ok ? await response.json() : null;
@@ -18,34 +26,7 @@ async function getJson(url) {
     }
 }
 
-function marketCard(market) {
-    return `
-        <a class="market-card" href="/market?id=${encodeURIComponent(market.id)}">
-            <div class="market-top">
-                <span class="category">${escapeHTML(market.category)}</span>
-                <span class="market-meta">${formatNumber(market.volume)} credits traded</span>
-            </div>
-            <h3>${escapeHTML(market.title)}</h3>
-            <div class="market-bottom">
-                <span class="market-meta">Closes: ${escapeHTML(market.closes)}</span>
-                <span class="probability">${market.prob}% <span class="small">YES</span></span>
-            </div>
-        </a>
-    `;
-}
-
-// Comments stay in this browser for now (not part of the trading backend).
-function readComments() {
-    try {
-        return JSON.parse(localStorage.getItem("drakeMarketComments")) || {};
-    } catch {
-        return {};
-    }
-}
-
-function saveComments(comments) {
-    localStorage.setItem("drakeMarketComments", JSON.stringify(comments));
-}
+// Primary Functions / Components
 
 async function initHome() {
     const container = document.querySelector("#home-markets");
@@ -212,6 +193,35 @@ async function initMarketDetail() {
     renderComments();
 }
 
+function marketCard(market) {
+    return `
+        <a class="market-card" href="/market?id=${encodeURIComponent(market.id)}">
+            <div class="market-top">
+                <span class="category">${escapeHTML(market.category)}</span>
+                <span class="market-meta">${formatNumber(market.volume)} credits traded</span>
+            </div>
+            <h3>${escapeHTML(market.title)}</h3>
+            <div class="market-bottom">
+                <span class="market-meta">Closes: ${escapeHTML(market.closes)}</span>
+                <span class="probability">${market.prob}% <span class="small">YES</span></span>
+            </div>
+        </a>
+    `;
+}
+
+// Market Card Comments
+function readComments() {
+    try {
+        return JSON.parse(localStorage.getItem("drakeMarketComments")) || {};
+    } catch {
+        return {};
+    }
+}
+
+function saveComments(comments) {
+    localStorage.setItem("drakeMarketComments", JSON.stringify(comments));
+}
+
 async function initPortfolio() {
     const container = document.querySelector("#positions");
     if (!container) return;
@@ -253,6 +263,8 @@ function initAccountButtons() {
         }
     });
 }
+
+// The following lines will initialize the JS on startup.
 
 async function initPages() {
     initAccountButtons();

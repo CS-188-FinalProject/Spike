@@ -1,12 +1,19 @@
+"""
+
+"""
+
 import os
 import mssql_python
 from flask import Flask, g
 from ._constants import CONNECTION_STRING_VARIABLE
 
-MARKET_COLS = ("market_id, category, title, detail, closes, prob, volume, "
-               "odds_sport, odds_team, odds_updated_at")
+# These are the fields of the market data, what we recieve from the third party endpoint odds-api. 
+MARKET_COLS = ("market_id, category, title, detail, closes, prob, volume, ""odds_sport, odds_team, odds_updated_at")
 
 def get_connection_string() -> str:
+    """
+    Helper Method: Retrieve the connection string from the environment.
+    """
     connection_string = os.environ.get(CONNECTION_STRING_VARIABLE)
     if not connection_string:
         raise RuntimeError(
@@ -23,7 +30,9 @@ def get_connection_string() -> str:
     return os.environ[CONNECTION_STRING_VARIABLE]
 
 class Database:
-
+    """
+    Primary Database Class. Built upon from the azure web app project, this will handle all database operations. 
+    """
     def __init__(self, connection: mssql_python.Connection):
         self.connection = connection
 
@@ -63,7 +72,6 @@ class Database:
         else:
             return False
 
-    #chat
     def get_user_profile(self, userid: int):
         with self.connection.cursor() as cursor:
             cursor.execute(
@@ -87,10 +95,14 @@ class Database:
             return cursor.fetchone()
 
     def buy(self, userid: int, market_id: str, side: str, amount: int) -> tuple[bool, str]:
+        """
+        This handles all buy operations in the markets table given a market ID. 
+        """
         market = self.get_market(market_id)
         if market is None:
             return False, "Market not found"
 
+        # This math determines the prices and shares from the odds data. 
         yes_price = market.prob / 100
         price = yes_price if side == "YES" else 1 - yes_price
         shares = amount / price
@@ -131,10 +143,14 @@ class Database:
             cursor.close()
 
     def get_portfolio(self, userid: int):
-        """Return (balance, positions) for one user."""
+        """
+        Return (balance, positions) for one user.
+        """
         with self.connection.cursor() as cursor:
             cursor.execute("SELECT balance FROM Users WHERE userid = ?", (userid,))
             balance = cursor.fetchone().balance
+
+            # Claude helped generate this SQL. It used a primary key and join statements to get the users full balance and portfolio.
             cursor.execute(
                 """SELECT p.market_id, m.title, p.side, p.amount, p.shares
                    FROM Positions p JOIN Markets m ON m.market_id = p.market_id
@@ -144,7 +160,9 @@ class Database:
             return balance, cursor.fetchall()
 
     def save_odds_prob(self, market_id: str, prob: int) -> None:
-        """Store a fresh probability and the time it was fetched."""
+        """
+        THIRD PARTY INTEGRATION: Store a fresh probability and the time it was fetched from odds-api. 
+        """
         with self.connection.cursor() as cursor:
             cursor.execute(
                 "UPDATE Markets SET prob = ?, odds_updated_at = SYSUTCDATETIME() "

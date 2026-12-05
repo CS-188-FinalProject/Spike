@@ -1,3 +1,6 @@
+/* 
+
+*/
 
 const USERNAME_PATTERN = /^[a-zA-Z0-9]{1,20}$/;
 const PASSWORD_PATTERN = /^[\x21-\x7E]{8,}$/;
@@ -54,9 +57,9 @@ function hideModal(id) {
 async function postJson(url, data) {
 	try {
 		const response = await fetch(url, {
-			method: "POST", // We are sending data, so we use POST
-			headers: { "Content-Type": "application/json" }, // Tell the server the body is JSON
-			body: JSON.stringify(data), // Turn the JavaScript object into a JSON string
+			method: "POST", 
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify(data),
 		});
 		const result = await response.json();
 		return { response, result };
@@ -140,14 +143,6 @@ async function logout() {
 	window.location.href ="/";
 }
 
-async function logoutall() {
-	const reply = await postJson("/logoutall", {});
-	if (reply == null || !reply.response.ok) {
-		alert("Logout failed. Please try again.");
-		return;
-	}
-}
-
 function clearValidation(event) {
 	event.target.classList.remove("is-invalid", "is-valid");
 }
@@ -160,13 +155,13 @@ function resetModalForms(event) {
 		}
 	}
 }
+
 async function loadCurrentUser() {
 	const isProfilePage = window.location.pathname.includes("profile");
 
 	try {
 		const response = await fetch("/me");
 
-		// If not logged in and trying to view /profile, kick back to home
 		if (!response.ok) {
 			if (isProfilePage) {
 				alert('You Must be logged in to view your profile.')
@@ -177,19 +172,16 @@ async function loadCurrentUser() {
 
 		const user = await response.json();
 
-		// 1. Update top-right avatar initials on any page
 		const firstChar = user.username ? user.username[0].toUpperCase() : "?";
 		document.querySelectorAll(".avatar").forEach(el => {
 			el.textContent = firstChar;
 		});
 
-		// 2. Update "Good morning" greeting on index.html
 		const welcomeEl = document.getElementById("welcomeHeading");
 		if (welcomeEl) {
 			welcomeEl.textContent = `Good morning, ${user.displayName}`;
 		}
 
-		// 3. Update profile page fields on profile.html
 		const nameEl = document.getElementById("profileDisplayName");
 		const usernameEl = document.getElementById("profileUsername");
 		if (nameEl) nameEl.textContent = user.displayName;

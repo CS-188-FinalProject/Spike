@@ -1,3 +1,5 @@
+# This file was made without the use of AI.
+
 import os
 from flask import Flask, render_template
 from dotenv import find_dotenv, load_dotenv
@@ -28,7 +30,7 @@ def create_app():
     auth.setup_auth(app)
     setup_markets(app)
     setup_routes(app)
-    app.secret_key = os.environ.get("SECRET_KEY", "dev-fallback-key")
+    app.secret_key = os.environ.get("SECRET_KEY", "dev-fallback-key") # This is used for session management.
     return app
 
 def setup_routes(app):
